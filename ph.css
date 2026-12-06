@@ -1,0 +1,1972 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  font-family: 'Open Sans', sans-serif;
+  overflow-x: hidden;
+}
+html{
+  scroll-behavior: smooth;
+}
+
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 60px;
+  position: fixed;
+  width: 100%;
+  height: 80px;
+  top: 0;
+  z-index: 1000;
+  background-color: rgba(255, 255, 255, 0.985);
+  transition: background-color 0.3s, box-shadow 0.3s;
+  scroll-behavior: smooth;
+}
+
+.navbar .logo {
+  font-size: 28px;
+  color: rgb(0, 0, 0);
+  font-weight: bold;
+}
+
+.navbar .logo span {
+  color: #f4511e;
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+}
+
+.navbar ul li {
+  margin-left: 25px;
+}
+
+.navbar ul li a {
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+.navbar ul li a:hover{
+  color: #fd7e14;
+  border-bottom: #fd7e14 1px solid;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icons a {
+  color: transparent;
+  font-size: 18px;
+}
+.social-icons a {
+  color: #fd7e14;
+  font-size: 18px;
+}
+
+/* SCROLLED Navbar style */
+.navbar.scrolled {
+  background-color: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar.scrolled .logo,
+.navbar.scrolled ul li a,
+.navbar.scrolled .social-icons a {
+  color: #000;
+}
+
+.hero {
+  height: 100vh;
+  background: linear-gradient(rgba(184, 178, 166, 0.7)),
+              url('hero_2.jpg.webp') center/cover no-repeat;
+  position: relative;
+  overflow: hidden;
+  padding-top: 90px;
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.8s ease;
+  height: 100%;
+}
+
+.slide {
+  min-width: 100%;
+  height: 100%;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px;
+}
+
+.slide h1 {
+  font-size: 56px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.slide p {
+  font-size: 20px;
+  max-width: 700px;
+  line-height: 1.6;
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 150px;
+  display: flex;
+  gap: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.dot {
+  height: 12px;
+  width: 12px;
+  background-color: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.dot.active {
+  background-color: white;
+}
+
+.scroll-icon {
+  position: absolute;
+  bottom: 15px;
+  width: 25px;
+  height: 35px;
+  border: 2px solid white;
+  border-radius: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.scroll-icon::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  background: white;
+  border-radius: 50%;
+  animation: scroll 2s infinite;
+}
+
+@keyframes scroll {
+  0% { top: 8px; opacity: 1; }
+  50% { top: 18px; opacity: 0.5; }
+  100% { top: 8px; opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .navbar ul li {
+    margin-left: 0;
+    margin-bottom: 10px;
+  }
+
+  .slide h1 {
+    font-size: 38px;
+  }
+
+  .slide p {
+    font-size: 16px;
+  }
+
+  .social-icons {
+    margin-top: 15px;
+  }
+}
+.con {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  padding: 50px 0;
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.box {
+  width: 319px;
+  padding: 20px;
+  background-color: transparent;
+  color: #000;
+}
+
+.icon {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 20px;
+  object-fit: fill;
+}
+
+.box h3 {
+  font-size: 20px;
+  margin: 10px 0;
+}
+
+.box p {
+  font-size: 14px;
+  color: gray;
+  line-height: 1.5;
+}
+/* === About Section Styles === */
+.about-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  background-color: #ffffff;
+}
+
+.about-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.about-header h2 {
+  font-size: 36px;
+  color: #fd7e14;
+}
+
+.about-header p {
+  font-size: 18px;
+  color: #777;
+  margin-top: 10px;
+}
+
+.about-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 50px;
+  flex-wrap: wrap;
+  scroll-behavior: smooth;
+}
+
+.about-image {
+  flex: 1;
+  min-width: 300px;
+  max-width: 500px;
+}
+
+.about-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.about-text {
+  flex: 1;
+  min-width: 300px;
+}
+
+.about-text h3 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #000;
+  font-weight: 600;
+}
+
+.about-text p {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.8;
+}
+/* Import Google Font - Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* General Body and Section Styling */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    line-height: 1.6;
+    color: #343a40;
+}
+
+.how-it-works-section {
+    padding: 80px 20px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    background-color: white;
+}
+
+.section-title {
+    color: #fd7e14;
+    font-size: 3em;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-transform: capitalize;
+    letter-spacing: -0.5px;
+}
+
+.section-description {
+    color: #6c757d;
+    font-size: 1.1em;
+    margin-bottom: 60px;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+}
+
+/* Split Slider Container */
+.split-slider-container {
+    display: flex; /* Arranges image and content columns side-by-side */
+    position: relative; /* Positioning context for arrows */
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
+    min-height: 400px; /* Minimum height to prevent collapse */
+    /* No overflow:hidden here, as the content wrapper handles it */
+}
+
+/* Left Fixed Image Display Column */
+.split-slider-image-display {
+    flex: 0 0 50%; /* Takes exactly 50% of the width, does not grow/shrink */
+    position: relative;
+    overflow: hidden; /* Hide parts of images not active */
+    display: flex; /* For centering the image */
+    justify-content: center;
+    align-items: center;
+    padding: 30px; /* Padding inside the image column, for the image itself */
+    box-sizing: border-box;
+}
+
+.split-slider-image-display img {
+    position: absolute; /* Position images on top of each other */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Center the image */
+    max-width: 100%;
+    max-height: 100%; /* Ensure image fits within its container */
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    opacity: 0; /* Hidden by default */
+    transition: opacity 0.5s ease-in-out; /* Fade transition for images */
+}
+
+.split-slider-image-display img.active {
+    opacity: 1; /* Show active image */
+}
+
+/* Right Content Wrapper (Viewport for horizontal scrolling) */
+.split-slider-content-wrapper {
+    flex: 0 0 50%; /* Takes exactly 50% of the width */
+    position: relative;
+    overflow: hidden; /* **CRITICAL**: Creates the viewport for the text content */
+    padding: 70px 20px; /* Padding inside the content wrapper, applies to all content items */
+    box-sizing: border-box;
+    display: flex; /* Make it a flex container to align items vertically */
+    align-items: center; /* Vertically center content if it's shorter than the wrapper */
+    justify-content: flex-start; /* Align content to the start horizontally */
+}
+
+/* Inner Content Container (this is what scrolls/moves horizontally) */
+.split-slider-content {
+    display: flex; /* Arranges content items horizontally */
+    transition: transform 0.7s ease-in-out; /* Smooth horizontal transition */
+    height: 100%; /* Ensure it matches wrapper height */
+    /* Width will be set by JS or implicitly by flex items */
+}
+
+.content-item {
+    width: 540px; /* **CRITICAL**: Each content item takes full width of the wrapper's viewport */
+    flex-shrink: 0; /* Prevent content items from shrinking */
+    display: flex;
+    flex-direction: column; /* Stack text elements vertically within each item */
+    justify-content: center; /* Vertically center content elements within each item */
+    text-align: left;
+    height: 100%; /* Each content item fills the height of the content area */
+    margin-left: 40px;
+    padding-right: 0px;
+}
+
+.step-number {
+    color: #fd7e14;
+    font-size: 4em;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 5px;
+    letter-spacing: -1px;
+}
+
+.step-title {
+    color: #fd7e14;
+    font-size: 2.8em;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+
+.step-description {
+    color: #6c757d;
+    font-size: 1.15em;
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+.learn-more-btn {
+    background-color: #fd7e14;
+    color: #ffffff;
+    padding: 16px 50px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.05em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: inline-block;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(253, 126, 20, 0.2);
+    width: 300px;
+}
+
+.learn-more-btn:hover {
+    background-color: #e86a0b;
+    transform: translateY(-3px);
+}
+
+/* Split Slider Controls (Arrows in the middle) */
+.split-slider-controls {
+    position: absolute;
+    top: 50%;
+    left: 50%; /* Position at the container's center */
+    transform: translate(-50%, -50%); /* Adjust for own size */
+    z-index: 20;
+    display: flex;
+    flex-direction: column; /* Stack vertically */
+}
+
+.arrow-btn {
+    background-color: #fd7e14;
+    color: #ffffff;
+    border: none;
+    width: 60px;
+    height: 60px;
+    font-size: 2.5em;
+    cursor: pointer;
+    border-radius: 5px;
+    margin: 8px 0;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.arrow-btn:hover {
+    background-color: #e86a0b;
+    transform: scale(1.08);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    .split-slider-container {
+        flex-direction: column; /* Stack image and content vertically on small screens */
+        min-height: auto; /* Remove fixed min-height */
+    }
+
+    .split-slider-image-display {
+        flex: none; /* Remove flex basis */
+        width: 100%; /* Take full width */
+        height: 250px; /* Fixed height for image on mobile */
+        padding: 20px;
+    }
+
+    .split-slider-image-display img {
+        position: static; /* Remove absolute positioning */
+        transform: none; /* Remove transform */
+        max-height: 100%; /* Adjust to fit container */
+    }
+
+    .split-slider-content-wrapper {
+        flex: none; /* Remove flex basis */
+        width: 100%; /* Take full width */
+        padding: 40px 30px; /* Adjust padding for mobile */
+    }
+
+    .split-slider-content {
+        flex-direction: column; /* Stack content items vertically on mobile */
+        transform: none !important; /* Reset transform for vertical stacking */
+        height: auto; /* Allow height to adjust */
+    }
+
+    .content-item {
+        width: min-content; /* Reset min-width for mobile vertical stacking */
+        height: auto; /* Allow height to adjust */
+        text-align: center; /* Center text content */
+        margin-bottom: 30px; /* Space between content items on mobile */
+    }
+
+    .content-item:last-child {
+        margin-bottom: 0; /* No margin on the last item */
+    }
+
+    .step-number, .step-title, .step-description, .learn-more-btn {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .split-slider-controls {
+        flex-direction: row; /* Arrows side-by-side at bottom */
+        position: static; /* Make them part of the normal flow */
+        transform: none;
+        margin-top: 20px; /* Space from content */
+        margin-left: auto;
+        margin-right: auto;
+        width: auto;
+        background-color: rgb(255, 255, 255);
+        padding: 10px 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    .arrow-btn {
+        margin: 0 10px;
+        width: 50px;
+        height: 50px;
+        font-size: 2em;
+        box-shadow: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 2.5em;
+    }
+    .section-description {
+        font-size: 1em;
+        margin-bottom: 40px;
+    }
+    .split-slider-content-wrapper {
+        padding: 30px 20px;
+    }
+    .step-number {
+        font-size: 3em;
+    }
+    .step-title {
+        font-size: 2.2em;
+    }
+    .step-description {
+        font-size: 1em;
+    }
+    .learn-more-btn {
+        padding: 12px 25px;
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 576px) {
+    .section-title {
+        font-size: 2em;
+    }
+    .section-description {
+        font-size: 0.95em;
+    }
+    .split-slider-content-wrapper {
+        padding: 20px 15px;
+    }
+    .step-number {
+        font-size: 2.5em;
+    }
+    .step-title {
+        font-size: 1.8em;
+    }
+    .step-description {
+        font-size: 0.95em;
+    }
+    .learn-more-btn {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+    .arrow-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.5em;
+        margin: 0 5px;
+    }
+}
+/* Import Google Font - Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* --- Global / Base Styles --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #ffffff; /* Pure white page background */
+    line-height: 1.6; /* Default line height */
+    color: #4a4a4a; /* A slightly darker general text grey, based on observation */
+    font-size: 16px; /* Base font size for rem calculation */
+}
+
+/* --- Reusable Section Header Styles (These are centered, which is correct for section titles) --- */
+.section-title {
+    color: #fd7e14; /* Vibrant orange */
+    font-size: 44px; /* Exact font size for main titles */
+    font-weight: 700; /* Bold */
+    margin-bottom: 15px;
+    text-transform: capitalize; /* "How It Works", "Our Services" */
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    text-align: center; /* Keep section titles centered */
+}
+
+.section-description {
+    color: #888888; /* Lighter grey for descriptions */
+    font-size: 18px; /* Slightly larger description font */
+    margin-bottom: 60px; /* Consistent spacing below section description */
+    max-width: 750px; /* Constrain width for readability */
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7; /* Adjusted line-height for better density */
+    text-align: center; /* Keep section descriptions centered */
+}
+
+/* --- How It Works Section Styles (Slider) --- */
+.how-it-works-section {
+    padding: 80px 20px; /* Consistent section padding */
+    text-align: center; /* This centers the overall section content, but internal elements can be left-aligned */
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    background-color: #ffffff; /* Explicitly white */
+}
+
+.slider-container {
+    position: relative;
+    overflow: hidden;
+    background-color: #ffffff; /* White background for the slider container */
+    border-radius: 10px; /* Subtle rounded corners for the overall slider area, visually matched */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* Finer-tuned soft shadow */
+    padding: 0;
+    min-height: 450px; /* Ensure a minimum height for consistent layout */
+}
+
+.slider-wrapper {
+    display: flex;
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smooth ease-in-out transition */
+    width: 100%;
+    height: auto;
+}
+
+.slider-item {
+    min-width: 100%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center; /* Vertically center image and content columns */
+    /* Removed justify-content: center; to allow content-column to start from left */
+    padding: 60px 80px; /* Adjusted padding to match spacing */
+    box-sizing: border-box;
+    background-color: #ffffff; /* White background for each individual slide */
+}
+
+.image-column {
+    flex: 1; /* Takes equal width as content-column */
+    display: flex;
+    justify-content: center; /* Center image within its column */
+    align-items: center;
+    padding-right: 40px; /* Increased space between image and content/arrows */
+}
+
+.image-column img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px; /* Image border radius */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08); /* Subtle shadow for images */
+}
+
+.content-column {
+    flex: 1; /* Takes equal width as image-column */
+    text-align: left; /* Keep text aligned left */
+    padding-left: 40px; /* Increased space between content and image/arrows */
+    /* Added align-self: flex-start; to ensure content column aligns left in its flex item */
+    align-self: flex-start; /* Ensure content starts from the top-left within its column */
+    display: flex; /* Make it a flex container */
+    flex-direction: column; /* Stack children vertically */
+    justify-content: center; /* Center content vertically if space allows, but rely on text-align for horizontal */
+    height: 100%; /* Ensure it takes full height to center content effectively */
+}
+
+.step-number {
+    color: #fd7e14;
+    font-size: 60px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 0px;
+    letter-spacing: -2px;
+    line-height: 1;
+    text-align: left; /* Explicitly left-align */
+}
+
+.step-title {
+    color: #fd7e14;
+    font-size: 38px;
+    font-weight: 700;
+    margin-top: 5px;
+    margin-bottom: 25px;
+    line-height: 1.2;
+    text-align: left; /* Explicitly left-align */
+}
+
+.step-description {
+    color: #888888;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+    text-align: left; /* Explicitly left-align */
+}
+
+.learn-more-btn {
+    background-color: #fd7e14;
+    color: #ffffff;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: inline-block; /* Ensure it respects text-align of parent */
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(253, 126, 20, 0.2);
+    /* No float or specific margin-left here, rely on parent text-align */
+}
+
+.learn-more-btn:hover {
+    background-color: #e86a0b;
+    transform: translateY(-2px);
+}
+
+/* Slider Controls (Arrows) */
+.slider-controls {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 50%; /* Position at the horizontal center of the slider-container */
+    margin-left: -35px; /* Fine-tune to center between columns based on new padding */
+    display: flex;
+    flex-direction: column; /* Stack vertically */
+    z-index: 10;
+}
+
+.arrow-btn {
+    background-color: #fd7e14;
+    color: #ffffff;
+    border: none;
+    width: 55px;
+    height: 55px;
+    font-size: 2.2em;
+    cursor: pointer;
+    border-radius: 5px;
+    margin: 6px 0;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.arrow-btn:hover {
+    background-color: #e86a0b;
+    transform: scale(1.05);
+}
+
+/* --- Our Services Section Styles (Grid) --- */
+.services-section {
+    padding: 80px 20px;
+    text-align: center; /* Keep section title/description centered */
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    background-color: #ffffff;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    /* Removed justify-content: center; here to allow grid items to align to start of their column */
+    padding: 0 10px;
+}
+
+.service-item {
+    background-color: #ffffff;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 40px 30px;
+    text-align: left; /* ALL text inside service-item will be left-aligned */
+    transition: none;
+    box-sizing: border-box;
+    display: flex; /* Make it a flex container to align contents to the start */
+    flex-direction: column; /* Stack items vertically */
+    align-items: flex-start; /* Align all children to the start (left) */
+}
+
+.service-item:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.service-icon {
+    margin-bottom: 25px;
+    height: 70px;
+    /* Removed justify-content: center; */
+    display: flex;
+    align-items: center;
+    /* Icon itself should not be centered if text is left. Align its container to flex-start. */
+    align-self: flex-start; /* Ensure the icon container also starts from the left */
+}
+
+.service-icon img {
+    max-width: 65px;
+    height: auto;
+    display: block;
+}
+
+.service-title {
+    color: #4a4a4a;
+    font-size: 22px;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 12px;
+    line-height: 1.3;
+    text-align: left; /* Explicitly left-align */
+}
+
+.service-description {
+    color: #888888;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    text-align: left; /* Explicitly left-align */
+}
+
+.learn-more-link {
+    color: #fd7e14;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: none;
+    text-align: left; /* Explicitly left-align if it were a block element, but it's inline */
+    align-self: flex-start; /* Ensures the link itself starts from the left if it's the child of a flex container */
+}
+
+.learn-more-link:hover {
+    color: #e86a0b;
+    text-decoration: underline;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    /* General adjustments */
+    .section-title {
+        font-size: 38px;
+    }
+    .section-description {
+        font-size: 16px;
+        margin-bottom: 50px;
+    }
+
+    /* How It Works Section Adjustments */
+    .slider-item {
+        flex-direction: column;
+        text-align: center; /* When columns stack, the entire item might need to center */
+        padding: 40px 30px;
+    }
+
+    .image-column {
+        padding-right: 0;
+        margin-bottom: 30px;
+    }
+
+    .content-column {
+        padding-left: 0;
+        /* When stacked, text content should be centered on mobile for this layout */
+        text-align: center;
+        align-items: center; /* Center children of content-column when stacked */
+    }
+
+    .step-number, .step-title, .step-description, .learn-more-btn {
+        text-align: center; /* Center text elements when stacked on mobile */
+    }
+
+    .slider-controls {
+        flex-direction: row;
+        bottom: 30px;
+        top: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        margin-left: 0;
+        right: auto;
+        width: auto;
+        background-color: #ffffff;
+        padding: 10px 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    .arrow-btn {
+        margin: 0 10px;
+        width: 50px;
+        height: 50px;
+        font-size: 2em;
+        box-shadow: none;
+    }
+
+    /* Services Section Adjustments */
+    .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+    }
+    .service-item {
+        padding: 30px 25px;
+        /* When stacked, service items should be centered on mobile if grid is 1 column */
+        align-items: center; /* Center children of service-item when stacked */
+        text-align: center; /* Center text within service-item when stacked */
+    }
+    .service-icon {
+        align-self: center; /* Center icon when stacked */
+    }
+    .learn-more-link {
+        align-self: center; /* Center link when stacked */
+    }
+    .service-title {
+        font-size: 20px;
+    }
+    .service-description {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+    .section-description {
+        font-size: 15px;
+        margin-bottom: 40px;
+    }
+
+    /* How It Works Specific */
+    .slider-item {
+        padding: 30px 20px;
+    }
+    .step-number {
+        font-size: 45px;
+    }
+    .step-title {
+        font-size: 28px;
+    }
+    .step-description {
+        font-size: 15px;
+    }
+    .learn-more-btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    /* Services Section Specific */
+    .services-grid {
+        grid-template-columns: 1fr; /* Single column on smaller mobiles */
+        gap: 20px;
+    }
+    .service-item {
+        padding: 25px 20px;
+    }
+    .service-title {
+        font-size: 18px;
+    }
+    .service-description {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 576px) {
+    .section-title {
+        font-size: 28px;
+    }
+    .section-description {
+        font-size: 14px;
+    }
+
+    /* How It Works Specific */
+    .slider-item {
+        padding: 25px 15px;
+    }
+    .step-number {
+        font-size: 40px;
+    }
+    .step-title {
+        font-size: 24px;
+    }
+    .step-description {
+        font-size: 14px;
+    }
+    .learn-more-btn {
+        padding: 8px 18px;
+        font-size: 13px;
+    }
+    .arrow-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 1.8em;
+        margin: 4px 0;
+    }
+
+    /* Services Section Specific */
+    .service-item {
+        padding: 20px 15px;
+    }
+    .service-title {
+        font-size: 16px;
+    }
+    .service-description {
+        font-size: 13px;
+    }
+    .learn-more-link {
+        font-size: 14px;
+    }
+}
+/* --- Happy Customers Section Styles --- */
+.happy-customers-section {
+    padding: 80px 20px;
+    text-align: center;
+    max-width: 900px; /* Constrain width for testimonials */
+    margin: 0 auto;
+    box-sizing: border-box;
+    background-color: #ffffff; /* All white as per your previous request */
+}
+
+/* Reusing .section-title style for consistency */
+.happy-customers-section .section-title {
+    color: #fd7e14; /* Orange */
+    font-size: 44px; /* Consistent with other main titles */
+    font-weight: 700;
+    margin-bottom: 40px; /* Space below title */
+    text-transform: capitalize;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+.testimonial-slider-container {
+    position: relative;
+    overflow: hidden; /* Hides parts of testimonials not currently in view */
+    margin: 0 auto;
+    max-width: 700px; /* Max width for the testimonial content area */
+}
+
+.testimonial-slider-wrapper {
+    display: flex;
+    transition: transform 0.6s ease-in-out; /* Smooth transition for sliding */
+}
+
+.testimonial-slide {
+    min-width: 100%; /* Each slide takes up the full width of its container */
+    flex-shrink: 0; /* Prevent slides from shrinking */
+    padding: 20px 40px; /* Padding inside each testimonial slide */
+    box-sizing: border-box;
+    text-align: center;
+    background-color: #ffffff; /* White background for slides */
+}
+
+.testimonial-quote {
+    font-style: italic;
+    font-size: 1.4em; /* Larger, more impactful quote font */
+    color: #555555; /* Darker grey for quote */
+    line-height: 1.7;
+    margin-bottom: 30px; /* Space below quote */
+    padding: 0; /* No extra padding inside quote itself */
+}
+
+.customer-info {
+    display: flex;
+    flex-direction: column; /* Stack image and name vertically */
+    align-items: center; /* Center them horizontally */
+    margin-top: 20px; /* Space above customer info */
+}
+
+.customer-image {
+    width: 90px; /* Larger image size */
+    height: 90px;
+    border-radius: 50%; /* Circular image */
+    object-fit: cover; /* Ensures image covers the area without distortion */
+    margin-bottom: 12px; /* Space between image and name */
+    border: 3px solid #fd7e14; /* Orange border around image */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Subtle shadow for image */
+}
+
+.customer-name {
+    font-weight: 600;
+    color: #333333; /* Darker grey for name */
+    font-size: 1.1em; /* Slightly larger name font */
+}
+
+.slider-navigation {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px; /* Space above dots */
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #cccccc; /* Default dot color (light grey) */
+    margin: 0 0px; /* Space between dots */
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.dot.active {
+    background-color: #fd7e14; /* Active dot color (orange) */
+    transform: scale(1.2); /* Slightly larger for active dot */
+}
+
+.dot:hover {
+    background-color: #e86a0b; /* Darker orange on hover */
+}
+
+/* Responsive adjustments for Happy Customers */
+@media (max-width: 768px) {
+    .happy-customers-section .section-title {
+        font-size: 32px;
+        margin-bottom: 30px;
+    }
+    .testimonial-slide {
+        padding: 20px 25px;
+    }
+    .testimonial-quote {
+        font-size: 1.2em;
+        margin-bottom: 25px;
+    }
+    .customer-image {
+        width: 70px;
+        height: 70px;
+    }
+    .customer-name {
+        font-size: 1em;
+    }
+    .slider-navigation {
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .happy-customers-section .section-title {
+        font-size: 28px;
+        margin-bottom: 25px;
+    }
+    .testimonial-slide {
+        padding: 15px 15px;
+    }
+    .testimonial-quote {
+        font-size: 1.1em;
+        margin-bottom: 20px;
+    }
+    .customer-image {
+        width: 60px;
+        height: 60px;
+    }
+    .customer-name {
+        font-size: 0.9em;
+    }
+    .dot {
+        width: 8px;
+        height: 8px;
+        margin: 0 6px;
+    }
+}
+/* Import Google Font - Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* --- Global / Base Styles --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #ffffff; /* Pure white page background */
+    line-height: 1.6; /* Default line height */
+    color: #4a4a4a; /* A slightly darker general text grey, based on observation */
+    font-size: 16px; /* Base font size for rem calculation */
+}
+
+/* --- Reusable Section Header Styles --- */
+.section-title {
+    color: #fd7e14; /* Vibrant orange */
+    font-size: 44px; /* Exact font size for main titles */
+    font-weight: 700; /* Bold */
+    margin-bottom: 15px;
+    text-transform: capitalize;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.section-description {
+    color: #888888; /* Lighter grey for descriptions */
+    font-size: 18px;
+    margin-bottom: 60px;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* --- How It Works Section Styles (Slider) --- */
+.how-it-works-section {
+    padding: 80px 20px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    background-color: #ffffff;
+}
+
+.slider-container {
+    position: relative;
+    overflow: hidden;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 0;
+    min-height: 450px;
+}
+
+.slider-wrapper {
+    display: flex;
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    width: 100%;
+    height: auto;
+}
+
+.slider-item {
+    min-width: 100%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    padding: 60px 80px;
+    box-sizing: border-box;
+    background-color: #ffffff;
+}
+
+.image-column {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-right: 40px;
+}
+
+.image-column img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.content-column {
+    flex: 1;
+    text-align: left;
+    padding-left: 40px;
+    align-self: flex-start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+.step-number {
+    color: #fd7e14;
+    font-size: 60px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 0px;
+    letter-spacing: -2px;
+    line-height: 1;
+    text-align: left;
+}
+
+.step-title {
+    color: #fd7e14;
+    font-size: 38px;
+    font-weight: 700;
+    margin-top: 5px;
+    margin-bottom: 25px;
+    line-height: 1.2;
+    text-align: left;
+}
+
+.step-description {
+    color: #888888;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+    text-align: left;
+}
+
+.learn-more-btn {
+    background-color: #fd7e14;
+    color: #ffffff;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: inline-block;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(253, 126, 20, 0.2);
+}
+
+.learn-more-btn:hover {
+    background-color: #e86a0b;
+    transform: translateY(-2px);
+}
+
+/* Slider Controls (Arrows) */
+.slider-controls {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 50%;
+    margin-left: -35px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.arrow-btn {
+    background-color: #fd7e14;
+    color: #ffffff;
+    border: none;
+    width: 55px;
+    height: 55px;
+    font-size: 2.2em;
+    cursor: pointer;
+    border-radius: 5px;
+    margin: 6px 0;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.arrow-btn:hover {
+    background-color: #e86a0b;
+    transform: scale(1.05);
+}
+
+/* --- Our Services Section Styles (Grid) --- */
+.services-section {
+    padding: 80px 20px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    background-color: #ffffff;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    padding: 0 10px;
+}
+
+.service-item {
+    background-color: #ffffff;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 40px 30px;
+    text-align: left;
+    transition: none;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.service-item:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.service-icon {
+    margin-bottom: 25px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    align-self: flex-start;
+}
+
+.service-icon img {
+    max-width: 65px;
+    height: auto;
+    display: block;
+}
+
+.service-title {
+    color: #4a4a4a;
+    font-size: 22px;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 12px;
+    line-height: 1.3;
+    text-align: left;
+}
+
+.service-description {
+    color: #888888;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.learn-more-link {
+    color: #fd7e14;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: none;
+    align-self: flex-start;
+}
+
+.learn-more-link:hover {
+    color: #e86a0b;
+    text-decoration: underline;
+}
+
+/* --- Happy Customers Section Styles --- */
+.happy-customers-section {
+    padding: 80px 20px;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    background-color: #ffffff;
+}
+
+.happy-customers-section .section-title {
+    color: #fd7e14;
+    font-size: 44px; /* Consistent with other main titles */
+    font-weight: 700;
+    margin-bottom: 40px;
+    text-transform: capitalize;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+.testimonial-slider-container {
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto;
+    max-width: 700px;
+}
+
+.testimonial-slider-wrapper {
+    display: flex;
+    transition: transform 0.6s ease-in-out;
+}
+
+.testimonial-slide {
+    min-width: 100%;
+    flex-shrink: 0;
+    padding: 20px 40px;
+    box-sizing: border-box;
+    text-align: center;
+    background-color: #ffffff;
+}
+
+.testimonial-quote {
+    font-style: italic;
+    font-size: 1.4em;
+    color: #555555;
+    line-height: 1.7;
+    margin-bottom: 30px;
+    padding: 0;
+}
+
+.customer-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.customer-image {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 12px;
+    border: 3px solid #fd7e14;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.customer-name {
+    font-weight: 600;
+    color: #333333;
+    font-size: 1.1em;
+}
+
+.slider-navigation {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #cccccc;
+    margin: 0 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.dot.active {
+    background-color: #fd7e14;
+    transform: scale(1.2);
+}
+
+.dot:hover {
+    background-color: #e86a0b;
+}
+
+/* --- Contact Us Section Styles --- */
+.contact-us-section {
+    padding: 80px 20px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    background-color: #ffffff;
+}
+
+/* Reusing .section-title for "Contact Us" */
+.contact-us-section .section-title {
+    margin-bottom: 50px;
+}
+
+/* Contact Info Grid */
+.contact-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Adjusted min-width slightly for better fit */
+    gap: 30px;
+    margin-bottom: 70px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.contact-info-item .contact-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Removed filter. We'll assume icons are already orange or adjust their color in image editor.
+       If icons are black/grey and need to be orange via CSS, this is the correct filter: */
+    /* filter: invert(47%) sepia(85%) saturate(1814%) hue-rotate(338deg) brightness(101%) contrast(97%); */
+}
+
+.contact-info-item .contact-icon img {
+    max-width: 45px; /* Slightly larger icon size for prominence */
+    height: auto;
+    display: block;
+    /* If your icons are not already orange, uncomment the filter below.
+       This will turn black/grey icons into the main orange color. */
+    filter: invert(47%) sepia(85%) saturate(1814%) hue-rotate(338deg) brightness(101%) contrast(97%);
+}
+
+
+.contact-info-item p {
+    color: #888888; /* Lighter grey, consistent with section-description text */
+    font-size: 1em; /* Adjusted to 16px */
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Contact Form */
+.contact-form-title {
+    color: #4a4a4a;
+    font-size: 1.8em;
+    font-weight: 600;
+    margin-bottom: 40px;
+    text-align: left;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-form-container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.contact-form .form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.contact-form .form-group {
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.contact-form label {
+    display: block;
+    font-size: 0.95em;
+    color: #4a4a4a;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 5px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1em;
+    color: #333;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+.contact-form input[type="text"]:focus,
+.contact-form input[type="email"]:focus,
+.contact-form textarea:focus {
+    border-color: #fd7e14;  
+    outline: none;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #aaaaaa;
+    font-size: 0.95em;
+}
+
+.send-message-btn {
+    background-color: #fd7e14;
+    color: #ffffff;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    display: inline-block;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(253, 126, 20, 0.2);
+    margin-top: 20px;
+}
+
+.send-message-btn:hover {
+    background-color: #e86a0b;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(253, 126, 20, 0.3);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    /* General adjustments */
+    .section-title {
+        font-size: 38px;
+    }
+    .section-description {
+        font-size: 16px;
+        margin-bottom: 50px;
+    }
+
+    /* How It Works Section Adjustments */
+    .slider-item {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 30px;
+    }
+
+    .image-column {
+        padding-right: 0;
+        margin-bottom: 30px;
+    }
+
+    .content-column {
+        padding-left: 0;
+        text-align: center;
+        align-items: center;
+    }
+
+    .step-number, .step-title, .step-description, .learn-more-btn {
+        text-align: center;
+    }
+
+    .slider-controls {
+        flex-direction: row;
+        bottom: 30px;
+        top: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        margin-left: 0;
+        right: auto;
+        width: auto;
+        background-color: #ffffff;
+        padding: 10px 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    .arrow-btn {
+        margin: 0 10px;
+        width: 50px;
+        height: 50px;
+        font-size: 2em;
+        box-shadow: none;
+    }
+
+    /* Services Section Adjustments */
+    .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+    }
+    .service-item {
+        padding: 30px 25px;
+        align-items: center;
+        text-align: center;
+    }
+    .service-icon {
+        align-self: center;
+    }
+    .learn-more-link {
+        align-self: center;
+    }
+    .service-title {
+        font-size: 20px;
+    }
+    .service-description {
+        font-size: 15px;
+    }
+
+    /* Happy Customers Responsive */
+    .testimonial-quote {
+        font-size: 1.2em;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+    .section-description {
+        font-size: 15px;
+        margin-bottom: 40px;
+    }
+
+    /* How It Works Specific */
+    .slider-item {
+        padding: 30px 20px;
+    }
+    .step-number {
+        font-size: 45px;
+    }
+    .step-title {
+        font-size: 28px;
+    }
+    .step-description {
+        font-size: 15px;
+    }
+    .learn-more-btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    /* Services Section Specific */
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .service-item {
+        padding: 25px 20px;
+    }
+    .service-title {
+        font-size: 18px;
+    }
+    .service-description {
+        font-size: 14px;
+    }
+
+    /* Contact Us Specific */
+    .contact-us-section .section-title {
+        font-size: 32px;
+        margin-bottom: 40px;
+    }
+    .contact-info-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-bottom: 50px;
+    }
+    .contact-form-title {
+        font-size: 1.6em;
+        text-align: center;
+    }
+    .contact-form-container {
+        padding: 30px;
+    }
+    .contact-form .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    .contact-form .form-group {
+        margin-bottom: 15px;
+    }
+    .send-message-btn {
+        padding: 12px 25px;
+        font-size: 0.95em;
+    }
+}
+
+@media (max-width: 576px) {
+    .section-title {
+        font-size: 28px;
+    }
+    .section-description {
+        font-size: 14px;
+    }
+
+    /* How It Works Specific */
+    .slider-item {
+        padding: 25px 15px;
+    }
+    .step-number {
+        font-size: 40px;
+    }
+    .step-title {
+        font-size: 24px;
+    }
+    .step-description {
+        font-size: 14px;
+    }
+    .learn-more-btn {
+        padding: 8px 18px;
+        font-size: 13px;
+    }
+    .arrow-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 1.8em;
+        margin: 4px 0;
+    }
+
+    /* Services Section Specific */
+    .service-item {
+        padding: 20px 15px;
+    }
+    .service-title {
+        font-size: 16px;
+    }
+    .service-description {
+        font-size: 13px;
+    }
+    .learn-more-link {
+        font-size: 14px;
+    }
+
+    /* Happy Customers Specific */
+    .testimonial-quote {
+        font-size: 1.1em;
+    }
+    .customer-image {
+        width: 60px;
+        height: 60px;
+    }
+    .customer-name {
+        font-size: 0.9em;
+    }
+    .dot {
+        width: 8px;
+        height: 8px;
+        margin: 0 6px;
+    }
+
+    /* Contact Us Specific */
+    .contact-form-container {
+        padding: 20px;
+    }
+    .contact-form label {
+        font-size: 0.9em;
+    }
+    .contact-form input[type="text"],
+    .contact-form input[type="email"],
+    .contact-form textarea {
+        padding: 10px 12px;
+        font-size: 0.9em;
+    }
+    .send-message-btn {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+}
+
